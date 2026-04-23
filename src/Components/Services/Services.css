@@ -2,9 +2,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 80px;
-  margin: 90px 10%;
+  gap: 70px;
+  margin: 100px 10%;
   position: relative;
   z-index: 1;
 }
@@ -12,88 +11,98 @@
 .services-container {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 28px;
-  margin-bottom: 50px;
+  gap: 24px;
+  width: 100%;
 }
 
-/* ── Glassmorphism card ── */
+/* ── Card ── */
 .services-format {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 32px 28px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  gap: 14px;
+  padding: 32px 26px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
-/* Subtle gradient border glow on hover via ::before */
+/* Gradient corner glow on hover */
 .services-format::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(0,124,240,0), rgba(0,223,216,0));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  transition: background 0.4s;
+  top: -60px; left: -60px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(121,40,202,0.3) 0%, transparent 70%);
+  filter: blur(30px);
+  opacity: 0;
+  transition: opacity 0.4s;
   pointer-events: none;
 }
-.services-format:hover::before {
-  background: linear-gradient(135deg, rgba(0,124,240,0.8), rgba(0,223,216,0.8));
-}
+.services-format:hover::before { opacity: 1; }
 
 .services-format:hover {
+  border-color: rgba(121, 40, 202, 0.4);
   box-shadow:
-    0 0 30px rgba(0, 124, 240, 0.25),
-    0 8px 40px rgba(0, 0, 0, 0.4);
-  background: rgba(0, 124, 240, 0.08);
+    0 0 0 1px rgba(0, 112, 243, 0.25),
+    0 12px 50px rgba(0, 0, 0, 0.45);
+  background: rgba(121, 40, 202, 0.06);
 }
 
-.services-format h3 {
-  font-size: 22px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.35);
+/* Number badge */
+.service-num {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.18);
+  font-variant-numeric: tabular-nums;
 }
+
 .services-format h2 {
-  font-size: 26px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #007CF0, #00DFD8);
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7928CA, #0070F3, #00DFD8);
+  background-size: 200%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: shimmer 5s ease infinite;
 }
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .services-format p {
-  color: #c0c0cc;
-  font-size: 17px;
-  line-height: 28px;
-  max-width: 300px;
+  color: #7878989;
+  font-size: 15px;
+  line-height: 26px;
+  color: #787898;
 }
+
 .services-readmore {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
-  margin-top: 16px;
+  margin-top: 12px;
   color: #00DFD8;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
   transition: gap 0.3s;
 }
-.services-readmore:hover { gap: 18px; }
-.services-readmore img { width: 18px; }
+.services-readmore:hover { gap: 16px; }
+.services-readmore img { width: 16px; filter: invert(80%) sepia(100%) saturate(500%) hue-rotate(140deg); }
 
 @media (max-width: 768px) {
-  .services { gap: 60px; margin: 60px 6%; align-items: start; }
-  .services-container { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .services { gap: 55px; margin: 70px 6%; }
+  .services-container { grid-template-columns: 1fr 1fr; gap: 14px; }
   .services-format { padding: 20px 16px; gap: 10px; }
-  .services-format h2 { font-size: 18px; }
-  .services-format p  { font-size: 14px; line-height: 22px; }
+  .services-format h2 { font-size: 17px; }
+  .services-format p  { font-size: 13px; line-height: 22px; }
 }
