@@ -1,89 +1,121 @@
-.hero{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 20px;
+.hero {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 60px;
+  position: relative;
+  z-index: 1;
 }
-.profile-img{
-    margin-top: 30px;
-    width: 240px;
-    border-radius: 50%;
+
+/* ── Profile image + glow ── */
+.hero-img-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hero h1{
-    text-align: center;
-    width: 65%;
-    font-size: 65px;
-    font-weight: 600;
-    line-height: 70px;
+
+.hero-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 124, 240, 0.45) 0%, rgba(0, 223, 216, 0.2) 50%, transparent 75%);
+  filter: blur(30px);
+  animation: pulse-glow 4s ease-in-out infinite;
+  z-index: 0;
 }
-.hero h1 span{
-    background: linear-gradient(270deg, #007CF0 10%, #00DFD8 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+
+.profile-img {
+  width: 240px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(0, 124, 240, 0.5));
+  border: 3px solid rgba(0, 223, 216, 0.3);
 }
-.hero p{
-    width: 50%;
-    text-align: center;
-    font-size: 18px;
-    line-height: 30px;
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate3d(1,1,0, 0deg); }
+  33%       { transform: translateY(-14px) rotate3d(1,0,0, 4deg); }
+  66%       { transform: translateY(-6px) rotate3d(0,1,0, -3deg); }
 }
-.hero-action{
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    font-weight: 500;
-    margin-bottom: 50px;
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.12); }
 }
-.hero-connect{
-    padding: 20px 30px;
-    border-radius: 50px;
-    background: linear-gradient(264deg, #007CF0 -5.09%, #00DFD8 106.28%);
-    cursor: pointer;
+
+/* ── Heading ── */
+.hero h1 {
+  text-align: center;
+  width: 65%;
+  font-size: 65px;
+  font-weight: 600;
+  line-height: 72px;
 }
-.hero-resume{
-    padding: 20px 55px;
-    border-radius: 50px;
-    border: 2px solid #059cf3;
-    cursor: pointer;
-    color: #059cf3;             /* This makes the text inside the button white */
-    text-decoration: none; 
+.hero h1 span {
+  background: linear-gradient(270deg, #007CF0 10%, #00DFD8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.hero-connect:hover{
-    border: 2px solid white;
+
+.hero p {
+  width: 50%;
+  text-align: center;
+  font-size: 18px;
+  line-height: 30px;
+  color: #c8c8d0;
 }
-.hero-resume:hover{
-    border-color: #067cf2;
+
+/* ── CTAs ── */
+.hero-action {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-weight: 600;
+  margin-bottom: 60px;
 }
-@media(max-width:768px){
-    .profile-img{
-        margin-top: 50px;
-        width: 200px;
-    }
-    .hero h1{
-        margin-top: 10px;
-        width: 90%;
-        font-size: 35px;
-    }
-    .hero p{
-        width: 80%;
-        font-size: 16px;
-        line-height: 25px;
-        margin: 5px 0px;
-    }
-    .hero-action{
-        gap: 10px;
-        font-weight: 500;
-        margin-bottom: 50px;
-    }
-    .hero-connect{
-        padding: 20px 20px;
-        border-radius: 40px;
-        font-size: 14px;
-    }
-    .hero-resume{
-        padding: 18px 30px;
-        border-radius: 40px;
-        font-size: 14px;
-    }
+
+.hero-connect {
+  padding: 18px 32px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #007CF0, #00DFD8);
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 124, 240, 0.45);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.hero-connect:hover {
+  transform: scale(1.07) translateY(-2px);
+  box-shadow: 0 0 50px rgba(0, 124, 240, 0.7);
+}
+
+.hero-resume {
+  padding: 18px 52px;
+  border-radius: 50px;
+  border: 2px solid rgba(0, 124, 240, 0.6);
+  cursor: pointer;
+  color: #00DFD8;
+  text-decoration: none;
+  font-size: 16px;
+  background: rgba(0, 124, 240, 0.06);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.hero-resume:hover {
+  border-color: #00DFD8;
+  box-shadow: 0 0 25px rgba(0, 223, 216, 0.35);
+  transform: scale(1.05) translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .profile-img  { width: 190px; }
+  .hero-glow    { width: 260px; height: 260px; }
+  .hero h1      { width: 90%; font-size: 35px; line-height: 44px; }
+  .hero p       { width: 82%; font-size: 16px; line-height: 26px; }
+  .hero-action  { gap: 12px; margin-bottom: 50px; }
+  .hero-connect { padding: 16px 22px; font-size: 14px; }
+  .hero-resume  { padding: 16px 28px; font-size: 14px; }
 }

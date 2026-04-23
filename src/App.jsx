@@ -1,4 +1,3 @@
-import React from 'react'
 import Navbar from './Components/Navbar/Navbar'
 import Hero from './Components/Hero/Hero'
 import About from './Components/About/About'
@@ -9,14 +8,21 @@ import Footer from './Components/Footer/Footer'
 
 const App = () => {
   return (
-    <div>
-      <Navbar/>
-      <Hero/>
-      <About/>
-      <Services/>
-      <MyWork/>
-      <Contact/>
-      <Footer/>
+    <div style={{ position: 'relative' }}>
+      {/* Animated ambient background */}
+      <div className="bg-orbs">
+        <div className="orb orb-1" />
+        <div className="orb orb-2" />
+        <div className="orb orb-3" />
+      </div>
+
+      <Navbar />
+      <Hero />
+      <About />
+      <Services />
+      <MyWork />
+      <Contact />
+      <Footer />
     </div>
   )
 }
