@@ -214,6 +214,25 @@
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
 }
 
+/* ── Typewriter cursor ── */
+.tw-cursor {
+  display: inline-block;
+  color: #00DFD8;
+  font-weight: 300;
+  margin-left: 2px;
+  animation: tw-blink 0.65s step-end infinite;
+}
+.tw-cursor.tw-done {
+  animation: tw-fade-out 0.4s ease forwards;
+}
+@keyframes tw-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes tw-fade-out {
+  to { opacity: 0; }
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .hero { padding: 40px 0 60px; gap: 22px; }

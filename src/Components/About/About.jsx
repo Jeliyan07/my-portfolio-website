@@ -1,7 +1,33 @@
 import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import './About.css'
 import profile_img1 from '../../assets/about_profile1.svg'
+
+// Counts from 0 to target when scrolled into view
+const useCounter = (target, duration = 1500) => {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-40px' })
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    let start = 0
+    const steps = Math.ceil(duration / 16)
+    const increment = target / steps
+    const interval = setInterval(() => {
+      start += increment
+      if (start >= target) {
+        setCount(target)
+        clearInterval(interval)
+      } else {
+        setCount(Math.floor(start))
+      }
+    }, 16)
+    return () => clearInterval(interval)
+  }, [inView, target, duration])
+
+  return { count, ref }
+}
 
 const skills = [
   { label: 'HTML & CSS',  width: '50%' },
@@ -31,6 +57,24 @@ const SkillBar = ({ label, width, index }) => {
         />
       </div>
       <span className="skill-pct">{width}</span>
+    </motion.div>
+  )
+}
+
+const ProjectsCounter = () => {
+  const { count, ref } = useCounter(10, 1400)
+  return (
+    <motion.div
+      ref={ref}
+      className="about-achievement"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.15 }}
+      viewport={{ once: true }}
+      whileHover={{ scale: 1.08 }}
+    >
+      <h1>{count}+</h1>
+      <p>PROJECTS COMPLETED</p>
     </motion.div>
   )
 }
@@ -93,23 +137,17 @@ const About = () => {
       </div>
 
       <div className="about-achievements">
-        {[
-          { value: 'OPEN TO WORK', label: null },
-          { value: '10+', label: 'PROJECTS COMPLETED' },
-        ].map((item, i) => (
-          <motion.div
-            key={i}
-            className="about-achievement"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.15 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.08 }}
-          >
-            <h1>{item.value}</h1>
-            {item.label && <p>{item.label}</p>}
-          </motion.div>
-        ))}
+        <motion.div
+          className="about-achievement"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          whileHover={{ scale: 1.08 }}
+        >
+          <h1>OPEN TO WORK</h1>
+        </motion.div>
+        <ProjectsCounter />
       </div>
     </div>
   )

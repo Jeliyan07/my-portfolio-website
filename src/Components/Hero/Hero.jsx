@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useState, useEffect, useRef } from 'react'
 import './Hero.css'
 import profile_img1 from '../../assets/profile_img1.svg'
 import AnchorLink from 'react-anchor-link-smooth-scroll'
@@ -10,7 +11,66 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.8, delay, ease: [0.25, 0.46, 0.45, 0.94] },
 })
 
+// Types out text character by character
+const useTypewriter = (text, speed = 52, startDelay = 500) => {
+  const [displayed, setDisplayed] = useState('')
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    let interval = null
+    const startTimer = setTimeout(() => {
+      let i = 0
+      interval = setInterval(() => {
+        i++
+        setDisplayed(text.slice(0, i))
+        if (i >= text.length) {
+          clearInterval(interval)
+          interval = null
+          setTimeout(() => setDone(true), 900)
+        }
+      }, speed)
+    }, startDelay)
+
+    return () => {
+      clearTimeout(startTimer)
+      if (interval) clearInterval(interval)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return { displayed, done }
+}
+
+// Magnetic pull effect — inner element moves toward cursor
+const MagneticButton = ({ children }) => {
+  const ref = useRef(null)
+
+  const onMove = (e) => {
+    const el = ref.current
+    const rect = el.getBoundingClientRect()
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.28
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.28
+    el.style.transform = `translate(${x}px, ${y}px)`
+  }
+
+  const onLeave = () => {
+    ref.current.style.transform = 'translate(0, 0)'
+  }
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{ transition: 'transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)', display: 'inline-flex' }}
+    >
+      {children}
+    </div>
+  )
+}
+
 const Hero = () => {
+  const { displayed, done } = useTypewriter('I am Jeliyan Reang,', 52, 500)
+
   return (
     <div id='home' className='hero'>
 
@@ -43,7 +103,11 @@ const Hero = () => {
 
       {/* ── Heading ── */}
       <motion.h1 {...fadeUp(0.45)}>
-        <span>I am Jeliyan Reang,</span> a developer passionate about building
+        <span>
+          {displayed}
+          <span className={`tw-cursor${done ? ' tw-done' : ''}`}>|</span>
+        </span>
+        {' '}a developer passionate about building
         end-to-end web solutions and intelligent applications.
       </motion.h1>
 
@@ -55,14 +119,18 @@ const Hero = () => {
 
       {/* ── CTAs ── */}
       <motion.div className="hero-action" {...fadeUp(0.75)}>
-        <div className="hero-connect">
-          <AnchorLink className='anchor-link' offset={50} href='#contact'>
-            Connect with me
-          </AnchorLink>
-        </div>
-        <a href={myResumePDF} target="_blank" rel="noopener noreferrer" className="hero-resume">
-          My resume
-        </a>
+        <MagneticButton>
+          <div className="hero-connect">
+            <AnchorLink className='anchor-link' offset={50} href='#contact'>
+              Connect with me
+            </AnchorLink>
+          </div>
+        </MagneticButton>
+        <MagneticButton>
+          <a href={myResumePDF} target="_blank" rel="noopener noreferrer" className="hero-resume">
+            My resume
+          </a>
+        </MagneticButton>
       </motion.div>
 
       {/* ── Scroll indicator ── */}
